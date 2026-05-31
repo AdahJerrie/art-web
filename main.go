@@ -65,6 +65,8 @@ func asciiHandler(w http.ResponseWriter, req *http.Request) {
 
 func main() {
 	http.HandleFunc("/", homeHandler)
+	http.HandleFunc("/ascii", asciiHandler)
+
 	fmt.Println("server running on port 8080")
 	http.ListenAndServe(":8080", nil)
 }
