@@ -33,7 +33,7 @@ func homeHandler(w http.ResponseWriter, req *http.Request) {
 
 func main() {
 	http.HandleFunc("/", homeHandler)
-	fmt.Println("server running on port 8080")
 
+	fmt.Println("server running on port 8080")
 	http.ListenAndServe(":8080", nil)
 }
