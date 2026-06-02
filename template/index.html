@@ -4,7 +4,7 @@
         <title>ASCII Art</title>
     </head>
     <body>
-        <pre>{{.Result}}</pre>
+        
         <h1>Different styles, One message</h1>
         <form action="/ascii-art" method="POST">
             <input type="text" name="text" placeholder="Enter text here" required>
@@ -19,6 +19,8 @@
             <label for="thinkertoy">thinkertoy</label>
 
             <button type="submit">Generate</button>
+
+            <pre>{{.Result}}</pre>
         </form>
     </body>
 </html>
