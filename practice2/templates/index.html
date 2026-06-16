@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII-ART</title>
+</head>
+<body>
+    <h1>ASCII-ART GENERATOR</h1>
+    <h3>Same text, different styles</h3>
+
+    <form action="/ascii-art" method="post">
+        <textarea name="text" id="" placeholder="Enter text"></textarea>
+        <select name="banner" id="banner">
+            <option value="standard">standard</option>
+            <option value="shadow">shadow</option>
+            <option value="thinkertoy">thinkertoy</option>
+        </select>
+
+        <button type="submit">Generate</button>
+    </form>
+
+    <pre>{{.Result}}</pre>
+    
+</body>
+</html>

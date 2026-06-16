@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"html/template"
+	"log"
 	"net/http"
 )
 
@@ -22,6 +23,11 @@ func homeHandler(w http.ResponseWriter, req *http.Request) {
 }
 
 func asciiHandler(w http.ResponseWriter, req *http.Request) {
+	if req.URL.Path != "/ascii-art" {
+		http.Error(w, "page not found", http.StatusNotFound)
+		return
+	}
+
 	if req.Method != http.MethodPost {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
@@ -53,10 +59,12 @@ func asciiHandler(w http.ResponseWriter, req *http.Request) {
 	}
 }
 
-func main() {
+//func main() {
 	http.HandleFunc("/", homeHandler)
 	http.HandleFunc("/ascii-art", asciiHandler)
 
 	fmt.Println("server running on port 8080")
-	http.ListenAndServe(":8080", nil)
+	if err := http.ListenAndServe(":8080", nil); err != nil {
+		log.Fatalf("error starting server: %v", err)
+	}
 }
