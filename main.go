@@ -59,7 +59,7 @@ func asciiHandler(w http.ResponseWriter, req *http.Request) {
 	}
 }
 
-//func main() {
+func main() {
 	http.HandleFunc("/", homeHandler)
 	http.HandleFunc("/ascii-art", asciiHandler)
 
