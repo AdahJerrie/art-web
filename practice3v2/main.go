@@ -28,10 +28,10 @@ func MethodHandler(w http.ResponseWriter, req *http.Request) {
 }
 
 func EchoHandler(w http.ResponseWriter, req *http.Request) {
-	// if req.Method != http.MethodPost {
-	// 	http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-	// 	return
-	// }
+	if req.Method != http.MethodPost {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
 
 	content, err := io.ReadAll(req.Body)
 	if err != nil {
@@ -46,5 +46,4 @@ func EchoHandler(w http.ResponseWriter, req *http.Request) {
 	}
 	w.Header().Set("Content-Type", "text/plain")
 	w.Write([]byte(content))
-
 }
